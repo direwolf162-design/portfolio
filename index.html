@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khan Media Portfolio</title>
+<meta name="description" content="Khan Media: video editing portfolio. Short documentaries, trailers, reels and audio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a working editor's site: plain, personal, the work does the talking
+   IDEA a film-festival programme: big stills, a plain index of every title
+   PICTURE the documentary still, full width, playable
+   COLOUR pure white / near-black, one red for links and the play button
+   TYPE Inter Tight + Inter
+   LAYOUT name line, one sentence, big player; two-column write-up; thumbnail grid; plain table index */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0d0d);--ink:light-dark(#141414,#ececec);--mute:light-dark(#5f5f5f,#9a9a9a);--line:light-dark(#e3e3e3,#262626);--soft:light-dark(#f4f4f4,#171717);--red:#d7261e}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,58px);font-weight:600;max-width:17ch}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:600}
+h3{font-size:19px;font-weight:600}
+p{margin:0 0 14px;max-width:64ch}
+.w{max-width:1180px;margin:0 auto;padding-inline:max(5vw,16px)}
+section{padding-block:clamp(44px,6vw,84px)}
+.mute{color:var(--mute)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .w{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px;padding-block:16px}
+.name{font:600 18px "Inter Tight",sans-serif;text-decoration:none;margin-right:auto}
+header nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+header nav a{text-decoration:none;font-size:15px;color:var(--mute);padding:6px 0}
+header nav a:hover{color:var(--ink)}
+.intro{padding-bottom:28px}
+.intro p{font-size:clamp(18px,1.8vw,20px);color:var(--mute);margin-top:16px}
+.vid{position:relative;display:block;aspect-ratio:16/9;background:#111 center/cover;overflow:hidden;color:#fff;text-decoration:none}
+.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.vid:hover img{transform:scale(1.03)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .fb{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;font:600 18px "Inter Tight",sans-serif;color:#bbb;background:#1a1a1a}
+.vid .pl{position:absolute;left:18px;bottom:18px;width:54px;height:54px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.vid .pl::after{content:"";border-left:16px solid #fff;border-block:10px solid transparent;margin-left:4px}
+.hero .vid .pl{width:72px;height:72px;left:24px;bottom:24px}
+.hero .vid .pl::after{border-left-width:21px;border-block-width:13px}
+.vcap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:15px;color:var(--mute);padding-top:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.fixes{margin:18px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.fixes li{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+.fixes b{font-weight:600}
+.more{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:20px;font-size:16px}
+.more a{color:var(--red);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px;margin-top:30px}
+.grid h3{margin-top:12px}
+.grid p{font-size:15px;color:var(--mute);margin:4px 0 0}
+.bar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 24px}
+.filt{display:flex;flex-wrap:wrap;gap:2px 18px}
+.filt button{font:500 15px Inter,sans-serif;background:none;border:0;color:var(--mute);padding:10px 0;cursor:pointer;border-bottom:2px solid transparent}
+.filt button[aria-pressed=true]{color:var(--ink);border-color:var(--red)}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:16px}
+th{text-align:left;font-weight:500;font-size:14px;color:var(--mute);padding:10px 12px 10px 0;border-bottom:1px solid var(--ink)}
+td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.yr{white-space:nowrap;color:var(--mute);width:5.5em}
+td.ty{white-space:nowrap;color:var(--mute);width:6em}
+td .d{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+td .g{font-size:14px;color:var(--mute)}
+td.lk a{color:var(--red);font-weight:500;margin-right:14px;white-space:nowrap;display:inline-block;padding:2px 0}
+td.lk .rq{font-size:14px;color:var(--mute)}
+.about{background:var(--soft)}
+.tools{font-size:16px;color:var(--mute)}
+.contact h2{font-size:clamp(30px,4.4vw,48px)}
+.mail{display:inline-block;font:600 clamp(20px,2.6vw,28px) "Inter Tight",sans-serif;border-bottom:2px dashed var(--mute);margin:18px 0 26px;color:var(--mute)}
+.cl{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:17px}
+.cl a{color:var(--red);font-weight:500}
+footer{border-top:1px solid var(--line);padding-block:22px;font-size:14px;color:var(--mute)}
+@media (max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}
+ thead{display:none}tr{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+ td{border:0;padding:0}td.yr,td.ty{width:auto}td.pj{grid-column:1/-1;order:-1}td.lk{grid-column:1/-1;margin-top:6px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vid img{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <a class="name" href="#top">Khan Media</a>
+  <nav><a href="#documentary">Documentary</a><a href="#work">Work</a><a href="#index">Index</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<section class="intro"><div class="w">
+  <h1>I edit short documentaries, trailers and video for social.</h1>
+  <p>I'm a creative media student who wants to work as an editor. Below is everything I've made over two years, starting with my favourite.</p>
+</div></section>
+
+<section class="hero" id="documentary" style="padding-top:0"><div class="w">
+  <div class="vid" data-yt="c2fhWYl2_Kg" data-t="Escape from Alcatraz"></div>
+  <div class="vcap"><span>Escape from Alcatraz · short documentary · 3 min</span><span>2024</span></div>
+
+  <div class="two" style="margin-top:44px">
+    <div>
+      <h2>Escape from Alcatraz</h2>
+      <p style="margin-top:16px">In 1962, three men got off Alcatraz and were never seen again. I wanted to tell that story in three minutes, from the prisoners' side: how they planned it, what they built and how they got out.</p>
+      <p>This was my Year 13 final project and I did all of it myself. I researched the escape, wrote the script, recorded the narration and cut it together in CapCut, using drone shots of the island, stock footage and archive photos.</p>
+      <p class="mute">If I did it again, I'd clean up the green-screen edges on the Polaroid photos, spend longer choosing the music and start editing earlier. The last week was a rush.</p>
+    </div>
+    <div>
+      <h3>What went wrong and how I fixed it</h3>
+      <ul class="fixes">
+        <li><b>My voice-over sounded flat and quiet.</b> I cloned my voice in ElevenLabs and re-recorded the narration with it.</li>
+        <li><b>The 1962 footage was blurry.</b> I upscaled it with HitPaw.</li>
+        <li><b>Downloaded clips filled my storage.</b> I swapped them for a looping drone shot and Pexels clips.</li>
+        <li><b>The room for my pitch was dark and cramped.</b> I moved somewhere quieter and used daylight.</li>
+        <li><b>Too much story for three minutes.</b> I told it in order and opened on a siren to hook people in.</li>
+      </ul>
+      <div class="more"><a href="https://youtu.be/kbwwlOa7Jjk">Watch the draft</a><a href="https://youtu.be/lNvTOpDDzj0">Watch my pitch</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="work" style="border-top:1px solid var(--line)"><div class="w">
+  <h2>Selected work</h2>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="index" style="border-top:1px solid var(--line)"><div class="w">
+  <div class="bar"><h2>Everything</h2><div class="filt" id="filt" role="group" aria-label="Filter by type"></div></div>
+  <table><thead><tr><th>Year</th><th>Project</th><th>Type</th><th>Links</th></tr></thead><tbody id="rows"></tbody></table>
+</div></section>
+
+<section class="about" id="about"><div class="w two">
+  <div><h2>About</h2></div>
+  <div>
+    <p>I started the creative media course in 2022 with Photoshop, Illustrator, Audition and Premiere Pro. Since then I've cut trailers, made football highlight packages, recorded a YouTube tutorial and made a documentary.</p>
+    <p>I like the part where a pile of clips turns into a story. I'm now looking for editing work, apprenticeships and placements.</p>
+    <p class="tools">Tools: Premiere Pro, CapCut, Audition, Photoshop, Illustrator, Canva, ElevenLabs, HitPaw.</p>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="w">
+  <h2>Want to work together?</h2>
+  <div class="mail">Add your email here</div>
+  <div class="cl">
+    <a href="https://www.youtube.com/@mohammedkhan2430">YouTube</a>
+    <a href="https://open.spotify.com/show/2NeYJbC1VRiDs4QrUob1UG">Spotify</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="w">Khan Media · 2026</div></footer>
+
+<script>
+{
+const Y=id=>"https://youtu.be/"+id,S=id=>"https://open.spotify.com/episode/"+id;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const top=(()=>{try{return window.self===window.top}catch(e){return false}})();
+
+const sel=[
+ ["om7Hqf33gFQ","Final visual reel","Showreel for my audio and visual unit, 2023."],
+ ["vlInc6-ctdU","Anime trailer","My Year 12 final project. Effects, lighting and film-style titles, 2023."],
+ ["tjk8muoP4cQ","CapCut transitions tutorial","My first YouTube tutorial, scripted and storyboarded, 2024."],
+ ["Fx79IsXl0Bg","How to make tea","A 77-second quick-cut edit from several angles, cut in Premiere Pro, 2024."],
+ ["xoXUllQpVsE","Shoot better content","A how-to video filmed only on a phone, 2023."],
+ ["EFZvFPGq4zE","Nipper","Documentary edit about the dog from His Master's Voice, 2023."]
+];
+
+const all=[
+ ["2024","Escape from Alcatraz","Final cut of my 3-minute documentary","video",[["Watch",Y("c2fhWYl2_Kg")]]],
+ ["2024","Escape from Alcatraz, draft","The edit before final changes","video",[["Watch",Y("kbwwlOa7Jjk")]]],
+ ["2024","Alcatraz pitch","Pitching the idea and how I'd make it","video",[["Watch",Y("lNvTOpDDzj0")]]],
+ ["2024","Alcatraz storyboard and script","Storyboard, narration script, research and evaluation","writing",[]],
+ ["2024","CapCut transitions tutorial","Transitions unit","video",[["Watch",Y("tjk8muoP4cQ")]]],
+ ["2024","How to make tea","Transitions unit, cut in Premiere Pro","video",[["Watch",Y("Fx79IsXl0Bg")]]],
+ ["2024","Welcome to Pakistan","Transitions unit","video",[["Watch",Y("FIqMxIZ1PUE")]]],
+ ["2024","Transitions video","Transitions unit","video",[["Watch",Y("lje_NHlB5Vw")]]],
+ ["2023","Final visual reel","Audio and visual unit","video",[["Watch",Y("om7Hqf33gFQ")]]],
+ ["2023","Visual reel, second draft","Audio and visual unit","video",[["Watch",Y("KOqT-8QgKR4")]]],
+ ["2023","Visual reel, extra cut","Audio and visual unit","video",[["Watch",Y("KdiTi5hkqn8")]]],
+ ["2023","Football audio showreel","Three pieces for football fans","audio",[["1",S("3JbX7sVmnOgHPcCUutUPpN")],["2",S("4AP4HxCVCdMMTvY8svXM4j")],["3",S("5YEKcrkjSiddJudU7EobVO")]]],
+ ["2023","Fury vs Ngannou","Audio showreel with script drafts","audio",[]],
+ ["2023","Football audience research","Villa, Newcastle, Chelsea and Brighton fans: habits, media use, social grade","writing",[]],
+ ["2023","Shoot better content","Phone-only how-to video, edited in Premiere Pro","video",[["Watch",Y("xoXUllQpVsE")]]],
+ ["2023","Chelsea vs Brighton highlights","Audio editing exercise","audio",[["Listen",S("7KXpU65cylPqb4sTvk9601")]]],
+ ["2023","Newcastle vs Aston Villa highlights","Audio editing exercise","audio",[["Listen",S("7jYyOBzlH8EeHN7Om5I0nO")]]],
+ ["2023","More audio edits","Audio editing exercise","audio",[["1",S("4UcYibt1zSpb4ekroAKTQ0")],["2",S("4lxM2k3vwZ5p91xXKMqlDh")]]],
+ ["2023","How YouTube changed media","Essay on YouTube's history, creators, audiences and audience theory","writing",[]],
+ ["2023","Anime trailer","Year 12 final project","video",[["Watch",Y("vlInc6-ctdU")]]],
+ ["2023","Anime trailer pitch, script and research","Slides, shot-by-shot script and evaluations","writing",[]],
+ ["2023","Nipper documentary","Two Premiere Pro edits","video",[["Edit 1",Y("EFZvFPGq4zE")],["Edit 2",Y("UUcUck4tJME")]]],
+ ["2023","Nipper synopsis and script","Proposal and two script drafts","writing",[]],
+ ["2023","Media platforms","Slides on platforms, Instagram and content types","design",[]],
+ ["2022","London promo","Premiere Pro, 4K clips, music and transitions","video",[["YouTube",Y("Xk0qJ-ZY5rA")],["Vimeo","https://vimeo.com/773309286"]]],
+ ["2022","Audio intro","Built in Audition from samples and a song I chose","audio",[["1",S("5TnYcumv25A7fRzWD0TGHl")],["2",S("2lP6J2Y5QUR20ruYWkTlis")]]],
+ ["2022","Photoshop set","Eight pieces including a city puzzle, day-to-night composite and space scene","design",[]],
+ ["2022","Illustrator set","Six pieces including a star blend, wallpaper and pizza illustration","design",[]]
+];
+const TN={video:"Video",audio:"Audio",design:"Design",writing:"Writing"};
+
+const vid=(el)=>{const id=el.dataset.yt,t=el.dataset.t||"Video";
+  el.innerHTML=`<span class="fb">${esc(t)}</span><img alt="" loading="lazy" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" onerror="this.remove()"><span class="pl" aria-hidden="true"></span>`;
+  const a=document.createElement("a");a.className=el.className;a.href=Y(id);a.setAttribute("aria-label","Play "+t);a.dataset.yt=id;a.innerHTML=el.innerHTML;el.replaceWith(a);
+  a.addEventListener("click",e=>{if(!top)return;e.preventDefault();a.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(t)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`},{once:true});
+};
+
+document.getElementById("grid").innerHTML=sel.map(s=>`<article><div class="vid" data-yt="${s[0]}" data-t="${esc(s[1])}"></div><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></article>`).join("");
+document.querySelectorAll("div.vid[data-yt]").forEach(vid);
+
+let f="all";
+const fl=document.getElementById("filt"),rows=document.getElementById("rows");
+const n=k=>all.filter(r=>k==="all"||r[3]===k).length;
+const draw=()=>{
+  fl.innerHTML=[["all","All"],...Object.entries(TN)].map(([k,v])=>`<button type="button" data-f="${k}" aria-pressed="${f===k}">${v} (${n(k)})</button>`).join("");
+  rows.innerHTML=all.filter(r=>f==="all"||r[3]===f).map(r=>`<tr><td class="yr">${r[0]}</td><td class="pj">${esc(r[1])}<span class="d">${esc(r[2])}</span></td><td class="ty">${TN[r[3]]}</td><td class="lk">${r[4].length?r[4].map(l=>`<a href="${esc(l[1])}">${esc(l[0])}</a>`).join(""):`<span class="rq">On request</span>`}</td></tr>`).join("");
+};
+fl.addEventListener("click",e=>{const b=e.target.closest("button");if(b){f=b.dataset.f;draw()}});
+draw();
+}
+</script>
+</body>
+</html>
